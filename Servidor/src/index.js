@@ -5,8 +5,13 @@ import multer from 'multer';
 import { unlink } from 'fs/promises';
 import { pool } from './database/db.js';
 import { upload, uploadDir } from '../uploadMiddleware.js';
+import {config} from 'dotenv';
+
+config();
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`
 
 app.use(cors());
 app.use(express.json());
@@ -152,6 +157,6 @@ app.use((err, req, res, next) => {
   next();
 });
 
-app.listen(3000, () => {
-  console.log('Servidor corriendo en http://localhost:3000');
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en ${BASE_URL}`);
 });
